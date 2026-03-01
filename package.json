@@ -1,0 +1,50 @@
+{
+  "name": "faah-terminal",
+  "displayName": "FAAH Terminal Error Sound",
+  "description": "Automatically plays a FAAH sound when your terminal throws an error",
+  "version": "1.0.0",
+  "publisher": "jamal",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other",
+    "Fun"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "FAAH Terminal",
+      "properties": {
+        "faahTerminal.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the FAAH sound on terminal errors"
+        },
+        "faahTerminal.soundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom sound file path (leave empty to use bundled sound)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^16.0.0",
+    "@types/vscode": "^1.70.0",
+    "@vscode/test-electron": "^2.3.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "repository": ""
+}
