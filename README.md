@@ -1,7 +1,7 @@
 # FAAH Terminal Error Sound
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.1.1-blue" alt="Version">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-green" alt="Platform">
   <img src="https://img.shields.io/badge/license-MIT-yellow" alt="License">
 </p>
@@ -110,6 +110,16 @@ No keyboard shortcuts required - the extension runs automatically!
 3. Enter the path to your custom MP3 or WAV file
 
 ## Changelog
+
+### 1.1.1
+
+- Updated README with full feature list
+
+### 1.1.0
+
+- Added code error detection (compiler/linter errors)
+- Added custom icon
+- Improved error detection reliability
 
 ### 1.0.0
 
