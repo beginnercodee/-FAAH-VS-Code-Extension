@@ -105,6 +105,21 @@ export function activate(context: vscode.ExtensionContext) {
             playFAAHSound();
         }
     });
+
+    // Listen for code/compiler errors (Diagnostics API)
+    vscode.languages.onDidChangeDiagnostics((event) => {
+        for (const uri of event.uris) {
+            const diagnostics = vscode.languages.getDiagnostics(uri);
+            const errors = diagnostics.filter(d => d.severity === vscode.DiagnosticSeverity.Error);
+            
+            if (errors.length > 0) {
+                const message = `Code error detected in ${uri.fsPath}: ${errors.length} error(s)`;
+                console.log('FAAH: ' + message);
+                logError('Code Error', message);
+                playFAAHSound();
+            }
+        }
+    });
     
     console.log('FAAH Terminal extension activated');
 }

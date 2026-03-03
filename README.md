@@ -1,7 +1,7 @@
 # FAAH Terminal Error Sound
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.1.0-blue" alt="Version">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-green" alt="Platform">
   <img src="https://img.shields.io/badge/license-MIT-yellow" alt="License">
 </p>
@@ -10,11 +10,12 @@ Automatically plays the legendary **"FAAH"** sound when your terminal throws an 
 
 ## Features
 
-- 🔊 **Automatic Detection**: Detects terminal errors (exit code ≠ 0)
-- 📋 **Task Support**: Monitors task failures (build/run commands)
-- 🎵 **Custom Sounds**: Use your own sound file
+- 🔊 **Terminal Error Detection**: Detects terminal exits with non-zero exit code
+- 📋 **Task Failure Detection**: Monitors build/run task failures
+- 🐛 **Code Error Detection**: Plays sound on compiler/linter errors (red squiggles)
+- 🎵 **Custom Sounds**: Use your own sound file (MP3/WAV)
 - 🌍 **Cross-Platform**: Works on Windows, macOS, and Linux
-- ⚙️ **Easy Configuration**: Enable/disable with a simple setting
+- ⚙️ **Easy Configuration**: Enable/disable with settings
 
 ## Installation
 
@@ -42,6 +43,7 @@ The FAAH sound plays when:
 
 1. **Terminal exits with error** - Any integrated terminal that closes with a non-zero exit code
 2. **Task fails** - Build/run tasks that complete with a non-zero exit code
+3. **Code errors detected** - Compiler errors, linter errors, syntax errors (red squiggles in editor)
 
 ### Examples
 
