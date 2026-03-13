@@ -89,6 +89,7 @@ export function activate(context: vscode.ExtensionContext) {
     extensionUri = context.extensionUri;
     
     vscode.window.onDidCloseTerminal((terminal) => {
+        console.log('FAAH: Terminal closed:', terminal.name, 'exitStatus:', JSON.stringify(terminal.exitStatus));
         if (terminal.exitStatus && terminal.exitStatus.code !== 0) {
             const message = `Terminal exited with code ${terminal.exitStatus.code}`;
             console.log('FAAH: ' + message);
@@ -98,12 +99,17 @@ export function activate(context: vscode.ExtensionContext) {
     });
     
     vscode.tasks.onDidEndTaskProcess((event) => {
+        console.log('FAAH: Task process ended:', event.execution.task.name, 'exitCode:', event.exitCode);
         if (event.exitCode !== undefined && event.exitCode !== 0) {
             const message = `Task "${event.execution.task.name}" exited with code ${event.exitCode}`;
             console.log('FAAH: ' + message);
             logError('Task Error', message);
             playFAAHSound();
         }
+    });
+    
+    vscode.tasks.onDidEndTask((event) => {
+        console.log('FAAH: Task ended:', event.execution.task.name);
     });
 
     // Listen for code/compiler errors (Diagnostics API)
