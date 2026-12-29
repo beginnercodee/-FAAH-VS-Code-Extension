@@ -1,149 +1,93 @@
 # FAAH Terminal Error Sound
 
-<p align="center">
-  <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="Version">
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-green" alt="Platform">
-  <img src="https://img.shields.io/badge/license-MIT-yellow" alt="License">
-</p>
+A lightweight VS Code extension that turns terminal failures, failed tasks and editor diagnostics into an audible cue. Built in TypeScript using the VS Code Extension API.
 
-Automatically plays the legendary **"FAAH"** sound when your terminal throws an error. Because every failed build should come with the emotional damage it truly deserves.
+**Source version:** 1.2.0 · **Extension ID:** `jamal.faah-terminal` · **License:** [MIT](LICENSE)
 
-## Features
+> Development status: this repository contains the extension source. A current Visual Studio Marketplace listing has not been independently verified. Review and test the source before installing it into your normal editor.
 
-- 🔊 **Terminal Error Detection**: Detects terminal exits with non-zero exit code
-- 📋 **Task Failure Detection**: Monitors build/run task failures
-- 🐛 **Code Error Detection**: Plays sound on compiler/linter errors (red squiggles)
-- 🎵 **Custom Sounds**: Use your own sound file (MP3/WAV)
-- 🌍 **Cross-Platform**: Works on Windows, macOS, and Linux
-- ⚙️ **Easy Configuration**: Enable/disable with settings
+## What it does
 
-## Installation
+- Plays the bundled sound when a VS Code integrated terminal closes with a non-zero exit code.
+- Detects VS Code task process failures.
+- Responds to error-level diagnostics reported by language services, compilers or linters.
+- Allows custom local audio files and an on/off setting.
+- Uses the operating system's audio utilities rather than a runtime npm audio dependency.
 
-### From VS Code Marketplace
+The extension activates on startup. It does not monitor arbitrary external terminals or every individual shell command while an integrated terminal remains open. Diagnostic updates can trigger sounds more than once.
 
-1. Open VS Code
-2. Press `Ctrl+P` (Windows/Linux) or `Cmd+P` (macOS)
-3. Type: `ext install jamal.faah-terminal`
-4. Click **Install**
+## Getting started with development
 
-### From VSIX (Development)
-
-1. Go to Extensions panel (`Ctrl+Shift+X`)
-2. Click `...` in the top right
-5. Select "Install from VSIX"
-6. Choose the `.vsix` file
-
-## Usage
-
-The extension automatically activates when VS Code starts. No configuration required!
-
-### Triggering the Sound
-
-The FAAH sound plays when:
-
-1. **Terminal exits with error** - Any integrated terminal that closes with a non-zero exit code
-2. **Task fails** - Build/run tasks that complete with a non-zero exit code
-3. **Code errors detected** - Compiler errors, linter errors, syntax errors (red squiggles in editor)
-
-### Examples
+The manifest targets VS Code 1.70 or newer. Use a supported Node.js LTS release and npm for development.
 
 ```bash
-# These will trigger FAAH:
-npm run build     # Failed build
-npm test         # Failed tests
-exit 1           # Any command with error exit
+git clone https://github.com/beginnercodee/-FAAH-VS-Code-Extension.git
+cd ./-FAAH-VS-Code-Extension
+npm install
+npm run compile
 ```
+
+Open the project in VS Code and run the extension in a separate Extension Development Host. Build the project first and use the **Run Extension** launch configuration (or select it with F5).
+
+The historical lockfile and test configuration need maintenance; do not treat the existing `npm test` script as verified automated test coverage. See the verification checklist below.
 
 ## Configuration
 
-Go to **File > Preferences > Settings** (or `Ctrl+,` / `Cmd+,`) and search for "FAAH Terminal":
+Open the editor settings and search for **FAAH Terminal**.
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `faahTerminal.enabled` | boolean | `true` | Enable or disable the FAAH sound |
-| `faahTerminal.soundPath` | string | (bundled) | Path to custom sound file (MP3/WAV) |
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `faahTerminal.enabled` | `true` | Enable or disable sound playback |
+| `faahTerminal.soundPath` | Empty string | Use a local custom audio file instead of the bundled sound |
 
-### Custom Sound Example
+An empty sound path selects the bundled MP3. Custom audio format support depends on the operating system's playback utility.
 
-```json
-{
-  "faahTerminal.soundPath": "C:\\Users\\You\\Sounds\\my-sound.mp3"
-}
+Use this development version only with trusted workspaces and trusted local settings. For unfamiliar repositories, use a separate test environment or disable this extension until its security maintenance is complete.
+
+## Platform audio backends
+
+| Platform | Implementation |
+| --- | --- |
+| Windows | PowerShell helper using Windows MCI (winmm.dll), with a system sound fallback |
+| macOS | `afplay`, with a built-in system sound fallback if the file is missing |
+| Linux | `paplay`, with an `aplay` fallback if the file is missing |
+
+These are implemented code paths, not a verified cross-platform compatibility matrix. Linux playback requires the relevant audio utilities, a running audio session, and the fallback sound file if used. This extension targets desktop VS Code; browser-based VS Code and remote audio routing have not been validated.
+
+## Project structure
+
+```text
+src/extension.ts         Extension lifecycle, event handlers and sound playback
+sounds/play-sound.ps1    Windows playback helper
+sounds/fahhhhh.mp3       Bundled sound
+package.json            Extension manifest, settings and scripts
+tsconfig.json           TypeScript compiler configuration
+.vscode/launch.json      Development Host launch configuration
+ERROR_LOGS.md           Historical troubleshooting notes
+LICENSE                 MIT license
 ```
 
-## Requirements
+## Verification checklist
 
-- VS Code 1.70.0 or later
-- No additional dependencies required (sound file is bundled)
+Test in a separate trusted Extension Development Host:
 
-## Platform Support
+- Close an integrated terminal using `exit 1`, then repeat with `exit 0`.
+- Run a VS Code task that returns an error, then a successful task.
+- Introduce and resolve an editor error in a small test file.
+- Disable `faahTerminal.enabled` and verify sound playback stops.
+- Check each operating system's audio backend and fallback behavior.
 
-| Platform | Status | Audio Backend |
-|----------|--------|---------------|
-| Windows | ✅ Supported | Windows Media Player |
-| macOS | ✅ Supported | afplay |
-| Linux | ✅ Supported | aplay / mplayer |
+If playback fails, inspect the Extension Host logs, confirm the configured settings and check the operating system's audio setup. Avoid sharing personal filesystem paths or sensitive logs in public issues.
 
-## Extension Settings
+## Version history
 
-This extension contributes the following settings:
+- **1.2.0:** debug logging and task failure detection improvements.
+- **1.1.1:** README update.
+- **1.1.0:** editor diagnostic detection and extension icon.
+- **1.0.0:** initial terminal and task failure sound notifications.
 
-- `faahTerminal.enabled` - Enable/disable the extension
-- `faahTerminal.soundPath` - Custom sound file path
+## Author and support
 
-## Keyboard Shortcuts
+Created by [Jamal Nadeem](https://github.com/beginnercodee). Explore other projects on [jamalnadeem.com](https://jamalnadeem.com/).
 
-No keyboard shortcuts required - the extension runs automatically!
-
-## Troubleshooting
-
-### Sound not playing?
-
-1. Check if `faahTerminal.enabled` is set to `true`
-2. Verify the sound file exists at the configured path
-3. Check the Output panel for debug information
-
-### Want to use a different sound?
-
-1. Go to Settings
-2. Find `faahTerminal.soundPath`
-3. Enter the path to your custom MP3 or WAV file
-
-## Changelog
-
-### 1.2.0
-
-- Added debug logging for troubleshooting
-- Improved task failure detection
-
-### 1.1.1
-
-- Updated README with full feature list
-
-### 1.1.0
-
-- Added code error detection (compiler/linter errors)
-- Added custom icon
-- Improved error detection reliability
-
-### 1.0.0
-
-- Initial release
-- Terminal error detection
-- Task failure detection
-- Cross-platform support
-- Configurable sound file
-
-## License
-
-MIT License - See [LICENSE](LICENSE) for details.
-
-## Author
-
-Created by Jamal
-
----
-
-<p align="center">
-  Made with frustration and failed builds 💔
-</p>
+[Report an issue](https://github.com/beginnercodee/-FAAH-VS-Code-Extension/issues) · [MIT License](LICENSE)
