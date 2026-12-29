@@ -4,7 +4,7 @@ A lightweight VS Code extension that turns terminal failures, failed tasks and e
 
 **Source version:** 1.2.0 · **Extension ID:** `jamal.faah-terminal` · **License:** [MIT](LICENSE)
 
-> Development status: this repository contains the extension source. A current Visual Studio Marketplace listing has not been independently verified. Review and test the source before installing it into your normal editor.
+> Development status: this repository contains the extension source. A current Visual Studio Marketplace listing has not been independently verified. The source includes automated regression tests; desktop audio playback still needs platform testing before a new release.
 
 ## What it does
 
@@ -14,7 +14,7 @@ A lightweight VS Code extension that turns terminal failures, failed tasks and e
 - Allows custom local audio files and an on/off setting.
 - Uses the operating system's audio utilities rather than a runtime npm audio dependency.
 
-The extension activates on startup. It does not monitor arbitrary external terminals or every individual shell command while an integrated terminal remains open. Diagnostic updates can trigger sounds more than once.
+The extension activates on startup. It does not monitor arbitrary external terminals or every individual shell command while an integrated terminal remains open. Overlapping playback is suppressed while an audio process is active.
 
 ## Getting started with development
 
@@ -23,13 +23,13 @@ The manifest targets VS Code 1.70 or newer. Use a supported Node.js LTS release 
 ```bash
 git clone https://github.com/beginnercodee/-FAAH-VS-Code-Extension.git
 cd ./-FAAH-VS-Code-Extension
-npm install
-npm run compile
+npm ci
+npm test
 ```
 
 Open the project in VS Code and run the extension in a separate Extension Development Host. Build the project first and use the **Run Extension** launch configuration (or select it with F5).
 
-The historical lockfile and test configuration need maintenance; do not treat the existing `npm test` script as verified automated test coverage. See the verification checklist below.
+`npm test` compiles the extension and runs its Node.js regression tests for event handling, workspace trust and playback argument construction. These tests mock the VS Code host and audio processes; they do not establish audio playback compatibility.
 
 ## Configuration
 
@@ -38,11 +38,11 @@ Open the editor settings and search for **FAAH Terminal**.
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `faahTerminal.enabled` | `true` | Enable or disable sound playback |
-| `faahTerminal.soundPath` | Empty string | Use a local custom audio file instead of the bundled sound |
+| `faahTerminal.soundPath` | Empty string | Use a absolute local audio file from user settings instead of the bundled sound |
 
 An empty sound path selects the bundled MP3. Custom audio format support depends on the operating system's playback utility.
 
-Use this development version only with trusted workspaces and trusted local settings. For unfamiliar repositories, use a separate test environment or disable this extension until its security maintenance is complete.
+The extension is disabled in Restricted Mode. Custom sound paths are machine-scoped and read from user settings, not workspace settings. Playback uses an executable and separate argument array without a command shell.
 
 ## Platform audio backends
 
@@ -58,11 +58,13 @@ These are implemented code paths, not a verified cross-platform compatibility ma
 
 ```text
 src/extension.ts         Extension lifecycle, event handlers and sound playback
+src/playback.ts          Platform-specific playback argument construction
 sounds/play-sound.ps1    Windows playback helper
 sounds/fahhhhh.mp3       Bundled sound
 package.json            Extension manifest, settings and scripts
 tsconfig.json           TypeScript compiler configuration
 .vscode/launch.json      Development Host launch configuration
+tests/                  Regression tests
 ERROR_LOGS.md           Historical troubleshooting notes
 LICENSE                 MIT license
 ```
@@ -77,7 +79,7 @@ Test in a separate trusted Extension Development Host:
 - Disable `faahTerminal.enabled` and verify sound playback stops.
 - Check each operating system's audio backend and fallback behavior.
 
-If playback fails, inspect the Extension Host logs, confirm the configured settings and check the operating system's audio setup. Avoid sharing personal filesystem paths or sensitive logs in public issues.
+If playback fails, inspect the Extension Host logs, confirm the configured settings and check the operating system's audio setup. Linux currently expects the audio utilities under /usr/bin. Avoid sharing personal filesystem paths or sensitive logs in public issues.
 
 ## Version history
 

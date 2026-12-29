@@ -21,7 +21,7 @@ public class AudioPlayer {
 try {
     if ($SystemOnly) {
         [System.Media.SystemSounds]::Hand.Play()
-    } elseif ($SoundPath -and (Test-Path $SoundPath)) {
+    } elseif ($SoundPath -and (Test-Path -LiteralPath $SoundPath -PathType Leaf)) {
         [AudioPlayer]::Play($SoundPath)
     } else {
         [System.Media.SystemSounds]::Hand.Play()

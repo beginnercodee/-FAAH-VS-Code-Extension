@@ -28,7 +28,8 @@
         "faahTerminal.soundPath": {
           "type": "string",
           "default": "",
-          "description": "Custom sound file path (leave empty to use bundled sound)"
+          "description": "Absolute local audio file path (user settings only; leave empty to use bundled sound)",
+          "scope": "machine"
         }
       }
     }
@@ -37,15 +38,22 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "test": "node ./out/test/runTest.js"
+    "test": "npm run compile && node --test tests/playback.test.cjs tests/extension.test.cjs"
   },
   "devDependencies": {
     "@types/node": "^16.0.0",
-    "@types/vscode": "^1.70.0",
-    "@vscode/test-electron": "^2.3.0",
+    "@types/vscode": "1.70.0",
     "typescript": "^5.0.0"
   },
   "dependencies": {},
   "license": "MIT",
-  "repository": ""
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beginnercodee/-FAAH-VS-Code-Extension.git"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
 }
