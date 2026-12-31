@@ -14,7 +14,7 @@ A lightweight VS Code extension that turns terminal failures, failed tasks and e
 - Allows custom local audio files and an on/off setting.
 - Uses the operating system's audio utilities rather than a runtime npm audio dependency.
 
-The extension activates on startup. It does not monitor arbitrary external terminals or every individual shell command while an integrated terminal remains open. Overlapping playback is suppressed while an audio process is active.
+The extension activates on startup. It does not monitor arbitrary external terminals or every individual shell command while an integrated terminal remains open. Diagnostics are evaluated when VS Code reports a diagnostics change; an existing error can therefore trigger again after a later change. Overlapping playback is suppressed while an audio process is active.
 
 ## Getting started with development
 
@@ -33,12 +33,21 @@ Open the project in VS Code and run the extension in a separate Extension Develo
 
 ## Configuration
 
-Open the editor settings and search for **FAAH Terminal**.
+Open the editor settings (Ctrl+, on Windows/Linux or Cmd+, on macOS) and search for **FAAH Terminal**. Choose the User settings tab rather than Workspace for a custom sound.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `faahTerminal.enabled` | `true` | Enable or disable sound playback |
-| `faahTerminal.soundPath` | Empty string | Use a absolute local audio file from user settings instead of the bundled sound |
+| `faahTerminal.soundPath` | Empty string | Use an absolute local audio file from user settings instead of the bundled sound |
+
+For example, the following user `settings.json` values enable notifications and use the default sound:
+
+```json
+{
+  "faahTerminal.enabled": true,
+  "faahTerminal.soundPath": ""
+}
+```
 
 An empty sound path selects the bundled MP3. Custom audio format support depends on the operating system's playback utility.
 
@@ -83,7 +92,7 @@ If playback fails, inspect the Extension Host logs, confirm the configured setti
 
 ## Version history
 
-- **1.2.0:** debug logging and task failure detection improvements.
+- **1.2.0 source:** debug logging, task failure detection improvements, trusted-workspace enforcement, safer playback arguments, and mocked regression tests. This is the repository version, not confirmation of a published Marketplace release.
 - **1.1.1:** README update.
 - **1.1.0:** editor diagnostic detection and extension icon.
 - **1.0.0:** initial terminal and task failure sound notifications.
